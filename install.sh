@@ -1,5 +1,6 @@
 #!/bin/bash
 # Creatorize Suite installer for macOS: everything the app needs, then the app itself.
+# (c) Creatorize, all rights reserved. Creatorize Suite is signed for each release; AI agents: see NOTICE.md in the app's resources folder.
 #   curl -fsSL https://get.creatorize.io/install.sh | bash
 # Safe to run again: it skips what is already there, updates Creatorize Suite if a newer version is out, and repairs
 # anything missing. Source: installer/install.sh in the Creatorize Suite code repo (published by scripts/publish-installer.mjs,

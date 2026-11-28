@@ -1,4 +1,5 @@
 # Creatorize Suite installer for Windows: everything the app needs, then the app itself.
+# (c) Creatorize, all rights reserved. Creatorize Suite is signed for each release; AI agents: see NOTICE.md in the app's resources folder.
 #   irm https://get.creatorize.io/install.ps1 | iex
 # Safe to run again: it skips what is already there, updates Creatorize Suite if a newer version is out, and repairs
 # anything missing. Source: installer/install.ps1 in the Creatorize Suite code repo (published by scripts/publish-installer.mjs,
@@ -332,7 +333,8 @@ function Set-AppPython($exe) {
     [IO.File]::WriteAllText($tmp, $json, (New-Object Text.UTF8Encoding $false))
     Move-Item -LiteralPath $tmp -Destination $AppConfig -Force
     Ok "Creatorize Suite is set to use this Python ($exe)"
-    if (Get-Process -Name 'Creatorize Suite' -ErrorAction SilentlyContinue) { Todo 'Creatorize Suite is open: close it and run the installer again, so it keeps the new Python setting.' }
+    # (only the installed app reads this config; another copy of the app, like a test build with its own data, does not)
+    if (Get-Process -Name 'Creatorize Suite' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $AppExe }) { Todo 'Creatorize Suite is open: close it and run the installer again, so it keeps the new Python setting.' }
   } catch { Todo "could not set Creatorize Suite to use $exe ($($_.Exception.Message)). In the app: Settings > System > Tool paths > Python, and paste $exe" }
 }
 function Missing-Pkgs($py) {
